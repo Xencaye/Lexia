@@ -230,7 +230,8 @@ the same.
   final (B14, Nov 19: Norman stopped shipping; an update keeps him as one of the user's own Voices); the Download sheet's list grows by one row per Voice (`docs/notes/voice-download-list.md`).
 - **Open, the owner's:** the by-hand checks in the plan (also L7, the game-font recogniser), D7 (the tutorial video),
   A5. Open code-review findings: R24, R25, R33 (low). No GitHub issue is open.
-- **Later:** E1, E2, E6 (a Bulgarian Voice from the owner's own voice) and the Language UI in Lexia 0.8; J (Linux on
+- **Later:** G4 (a Read-along bar that is easier to see; waits for the owner's mockups), E1, E2, E6 (a Bulgarian
+  Voice from the owner's own voice) and the Language UI in Lexia 0.8; J (Linux on
   Ubuntu) and H5 (free signing through SignPath Foundation) in Lexia 1.0. 0.7 and 0.8 ship unsigned.
 - **History reset (2026-11-05):** a PR or issue number from before the reset (#1–#42, and the tag `v0.5.0`) points to
   the private repo `Xencaye/Lexia-archive`.

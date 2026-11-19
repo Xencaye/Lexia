@@ -38,7 +38,8 @@ On-screen wording follows the glossary.
   on the version branch `release/0.8` (one version branch per version, merged into `main` at its release; CLAUDE.md,
   "How work runs"). Open from 0.7: L4 (new pixel-font Fixtures).
 - **Open, the owner's:** the by-hand checks (below), D7 (the tutorial video), A5 (games, browser, video).
-- **Later:** E1, E2, E6 and the Language UI (Lexia 0.8); J, Linux on Ubuntu, and H5, signing (Lexia 1.0).
+- **Later:** G4, a Read-along bar that is easier to see (waits for the owner's mockups), E1, E2, E6 and the
+  Language UI (Lexia 0.8); J, Linux on Ubuntu, and H5, signing (Lexia 1.0).
 - No GitHub issue is open.
 - **History reset (Nov 5):** `Xencaye/Lexia` restarted from one commit. PR and issue numbers from before the reset
   (the old #1–#42) and the tag `v0.5.0` are in the private repo `Xencaye/Lexia-archive`. PR numbers from #1 up in this
@@ -168,6 +169,19 @@ These are the by-hand checks of merged work. Each item is short; tick it here wh
 
 A silent tutorial with captions in the Interface language, shipped in the package. The owner makes the video; the
 Help page shows its place until then.
+
+### G4 A Read-along bar that is easier to see (Lexia 0.8; waits for the owner's mockups)
+
+Owner, Nov 19: the Read-along bar must be easier to see. The owner designs the new look and gives mockups; the code
+starts when they come. Now (G3) the bar is a thin bar in the accent colour under the part of the Line that the Heard
+word takes up, drawn by the Overlay and by the Read-along layer (`overlay_highlight.*`, `read_along_layer.*`).
+
+- [ ] **G4.0 Mockups (owner).** The new bar in light and dark mode, on a light and on a dark background (a browser
+  and Undertale), in `wireframe\`.
+- [ ] **G4.1 The new bar (agent).** The Overlay and the Read-along layer draw the bar as the mockups show, with the
+  same look in both. A new colour pair goes in `src/native_ui/palette.cpp` and `palette_test` (3:1). The Overlay
+  never takes focus (ADR-0001). *Done when:* the clear run passes, and the owner's check (added with G4.1 to "The
+  owner's open checks") passes.
 
 ### B12 The download list (Lexia 0.7)
 
@@ -511,7 +525,7 @@ can be scored with `lexia_cli` first if L does not reach its goal.
    the fine-tuned English recogniser ships (L0-L3, L5, L6 done; L4, the pixel-font Fixtures, and the owner's L7 open);
    B12 done (the download list: Kristin, John and LJ Speech; the owner extends it later; the owner's check open);
    G3 done (the Overlay and the read-along bar in the accent colour; the owner's check open).
-7. **M7 Lexia 0.8: Languages** — E1, E2, E6, the Language UI.
+7. **M7 Lexia 0.8: Languages** — E1, E2, E6, the Language UI; G4 (a Read-along bar that is easier to see).
 8. **M8 Lexia 1.0: Linux and signing** — J; H5 if SignPath accepts Lexia.
 
 ## Decisions
