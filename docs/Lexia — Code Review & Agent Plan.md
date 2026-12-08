@@ -40,7 +40,8 @@ On-screen wording follows the glossary.
 - **Open, the owner's:** the by-hand checks (below), D7 (the tutorial video), A5 (games, browser, video).
 - **Later:** G4, a Read-along bar that is easier to see (waits for the owner's mockups), E1, E2, E6, the
   Language UI, E7, language packs, B15, a Windows voice or NVDA, and N, new ways to read (Pointer reading, Saved
-  areas, Cinematic mode) (Lexia 0.8; E7, B15 and N: owner, Dec 9); J, Linux on Ubuntu, and H5, signing (Lexia 1.0).
+  areas, Cinematic mode) (Lexia 0.8; E7, B15 and N: owner, Dec 9); J, Linux on Ubuntu (Wayland and X11), X, a game
+  controller, and E8, more Languages (Lexia 0.9; owner, Dec 9); H5, signing (Lexia 1.0).
 - No GitHub issue is open.
 - **History reset (Nov 5):** `Xencaye/Lexia` restarted from one commit. PR and issue numbers from before the reset
   (the old #1–#42) and the tag `v0.5.0` are in the private repo `Xencaye/Lexia-archive`. PR numbers from #1 up in this
@@ -394,6 +395,30 @@ Lexia offers English only. E3–E5 are done and stay in the code; Bulgarian is i
 - [ ] **Language UI.** The Language selector, the Language key in the Settings window, a Control bar Language button,
   the Interface language choice (Settings and installer).
 
+### E8 More Languages (Lexia 0.9)
+
+Owner, Dec 9: more Languages in 0.9: **Latin-script European Languages** (for example German, French, Spanish,
+Italian, Portuguese, Dutch, Polish) and **other Cyrillic Languages** (Russian, Ukrainian, Serbian). Each one comes as
+a language pack (E7) and needs the Language UI. The owner picks the list of Languages in E8.0.
+
+- [ ] **E8.0 The list (owner).** Which Languages, in which order.
+- [ ] **E8.1 The recognisers (agent).** The Cyrillic recogniser of Bulgarian (`rec_cyrillic.onnx`) for Russian,
+  Ukrainian and Serbian; PaddleOCR's Latin recogniser for the Latin-script Languages. First check that each
+  dictionary has the letters of each Language, the licence (Apache-2.0 expected) and the source at a pinned commit.
+  English keeps its own fine-tuned recogniser (`rec_en.onnx`).
+- [ ] **E8.2 The Language table (agent).** A row in `kLanguages` (`src/language.cpp`) for each Language: code, names,
+  script, model, dictionary, Alphabet. Serbian is written in Cyrillic and in Latin: its row says how the Lookalike fix
+  and the Alphabet lock treat it.
+- [ ] **E8.3 Fixtures (agent, then owner).** 5 or more screenshots with expected text for each Language (as E1);
+  `score_layout.ps1` covers them. A Language is offered only when its score is good enough.
+- [ ] **E8.4 Voices (agent, then owner).** One Piper Voice for each Language on the download list, with a licence
+  that allows any use (the categories of `docs/notes/voice-download-list.md`); a label (B12.4) where a Voice needs its
+  credit.
+- **Security.** As E7: packs and Voices only on the user's request, from compiled-in https URLs, checked by size and
+  hash.
+- *Done when:* each Language of the list downloads, reads its Fixtures and speaks with its Voice, the clear run
+  passes, and the owner's check is in "The owner's open checks".
+
 ### H5 — Free signing through SignPath Foundation (Lexia 1.0)
 
 SignPath Foundation signs open-source projects for free (the publisher shown is "SignPath Foundation"). Signing runs
@@ -423,27 +448,59 @@ come by the 1.0 release, 1.0 ships unsigned; nothing here blocks a release.
   CLAUDE.md (release steps). *Done when:* a `v1.0.0` tag gives a draft release whose setup file is signed by SignPath
   Foundation and installs and uninstalls on a clean PC.
 
-### J — Linux on Ubuntu (Lexia 1.0)
+### J — Linux on Ubuntu, Wayland and X11 (Lexia 0.9)
 
-Decided Nov 5: Lexia 1.0 also runs on Ubuntu (the current LTS, x64). Windows stays first. The core is portable (OCR,
+Decided Nov 5: Lexia also runs on Ubuntu (the current LTS, x64). Owner, Dec 9: Linux moves from 1.0 to **0.9**, on
+**Wayland and X11** both (Wayland is Ubuntu's default session; many games run through XWayland or in an X11 session).
+Windows stays first. The core is portable (OCR,
 layout, Piper, the Reading queue, settings, strings, the widget tree of `src/native_ui/`); the shell is Win32 (keys,
 capture, Overlay, Control bar, tray, audio sink, the Direct2D Settings window, start-up, single instance, elevation).
 The rules stay: the Overlay never takes focus (ADR-0001), network only on request (ADR-0005), GPL-3-compatible only.
+The 0.8 work comes too: the reading of N (Pointer reading, Saved areas, Cinematic mode) uses J3's capture; B15 is
+Windows only (on Linux, Lexia's Voice reads).
 
-- [ ] **J0 Decision: X11, Wayland, or both (ADR).** Wayland gives no global keys, screen reading or no-focus window
-  without the desktop's help; X11 (and XWayland games) allows all three. *Done when:* an ADR records it, tested on the
-  owner's Ubuntu PC.
+- [ ] **J0 How Wayland and X11 work (ADR).** The owner chose both (Dec 9). Wayland gives no global keys, screen
+  reading or no-focus window without the desktop's help; X11 (and XWayland games) allows all three. The ADR says, for
+  GNOME on Ubuntu (and KDE if it is cheap), how Lexia gets each one on Wayland: the GlobalShortcuts and ScreenCast
+  (or Screenshot) portals, the permission prompts the user sees, and an Overlay that does not take focus. Check each
+  portal and its lowest desktop version on the owner's Ubuntu PC first; what Wayland cannot do gets a clear message.
+  *Done when:* the ADR records it, tested on the owner's Ubuntu PC in both sessions.
 - [ ] **J1 Platform seam.** The Win32 parts behind small interfaces, the Windows code unchanged; no behaviour change
   (tests and fixture score the same).
 - [ ] **J2 Linux build and CI.** CMake + vcpkg with GCC or Clang; `lexia_core`, `lexia_tests`, `lexia_cli` first; a
   CI job on `ubuntu-latest`. *Done when:* `ctest` and `score_layout` pass on Linux.
 - [ ] **J3 Keys and capture,** as J0 decides (X11: `XGrabKey`, `XGetImage` / XShm; Wayland: portals, or a clear message).
+  Lexia finds the session at start (`XDG_SESSION_TYPE`) and uses the X11 or the Wayland path.
 - [ ] **J4 Overlay and Control bar** that do not take focus from a full-screen game (owner's check: Steam / Proton).
 - [ ] **J5 Audio, tray and Settings window.** PipeWire or PulseAudio; StatusNotifierItem / AppIndicator; the widget
   tree with a Cairo/Pango canvas and AT-SPI, or a new window.
 - [ ] **J6 Start-up and settings.** XDG folders, a `~/.config/autostart` entry, one instance; no Run as admin.
 - [ ] **J7 Package.** A `.deb` (maybe Flatpak or AppImage, decided in J0) with the models, Voices and notices.
-- [ ] **J8 Your check.** A browser, a video with subtitles and a game on your Ubuntu PC.
+- [ ] **J8 Your check.** A browser, a video with subtitles and a game on your Ubuntu PC, in a Wayland and in an X11
+  session.
+
+### X — Game controller (Lexia 0.9)
+
+Owner, Dec 9: a game controller does the keys of Lexia and picks in the Overlay, so no mouse or keyboard is needed.
+Today the input is keys only (`RegisterHotKey`, `src/hotkeys.h`; no low-level hooks, ADR-0001).
+
+- [ ] **X0 How Lexia reads the controller (ADR, agent, then owner).** On Windows, XInput (`XInputGetState` on a
+  timer: no hook, no focus needed; check that it reads while a game has the focus). Other controllers (PlayStation,
+  Switch) through Steam Input, or later through Raw Input; the ADR says which. Risk: the game also gets each button
+  and the stick, also while the Overlay shows, so a combination must be one that games seldom use.
+- [ ] **X1 Button combinations (agent).** Each key action (Read, Pause, Speech, the Saved areas, Cinematic) can have a
+  combination: hold a modifier button (View by default) and press a button. settings.json `controller`: on or off
+  (off by default) and the combinations. The Settings page sets them as it sets keys; the clash check covers them.
+- [ ] **X2 Picking in the Overlay (agent).** The stick moves a pointer that the Overlay draws (the real mouse pointer
+  does not move); A is a Click, holding A and moving is a Drag, B leaves the Overlay. The Hover frame follows the
+  pointer as it follows the mouse. The Control bar buttons can be reached with the D-pad.
+- [ ] **X3 Words and help (agent).** The Help page and the key cards name the buttons. Words in `strings/`.
+- [ ] **X4 Linux (agent, after J3).** The same through evdev (or SDL's game controller part, if its licence and size
+  fit); the user may need to be in the `input` group: the ADR says how Lexia tells them.
+- **Security.** No low-level hooks. No window takes focus. Only button state is read; nothing is sent to the
+  controller. A new dependency (SDL) only after the licence check (`docs/third-party.md`).
+- *Done when:* the Read key, a Click and a Drag work with an Xbox controller and no mouse, the clear run passes, and
+  the owner's check (Undertale, and a game that uses the View button) is in "The owner's open checks".
 
 ### L — The English recogniser reads pixel game fonts (Lexia 0.7; the model ships, L4 and L7 open)
 
@@ -662,7 +719,9 @@ can be scored with `lexia_cli` first if L does not reach its goal.
 7. **M7 Lexia 0.8: Languages and more ways to read** — E1, E2, E6, the Language UI, E7 (language packs); G4 (a
    Read-along bar that is easier to see); B15 (a Windows voice or NVDA); N0–N3 (Pointer reading, Saved areas,
    Cinematic mode).
-8. **M8 Lexia 1.0: Linux and signing** — J; H5 if SignPath accepts Lexia.
+8. **M8 Lexia 0.9: Linux, controllers and more Languages** — J (Ubuntu, Wayland and X11); X (a game controller);
+   E8 (Latin-script European and other Cyrillic Languages).
+9. **M9 Lexia 1.0: Signing** — H5 if SignPath accepts Lexia.
 
 ## Decisions
 
@@ -689,8 +748,9 @@ can be scored with `lexia_cli` first if L does not reach its goal.
 - **Updates keep the user's data** (owner, Nov 10): an update never deletes or resets settings, the user's Voices,
   Presets or the chosen Voice unless there is no other way; a Voice that a new version no longer ships stays usable
   as one of the user's own Voices (B9).
-- **Linux on Ubuntu in 1.0** (Nov 5); **the owner trains the Bulgarian Voice** (E6, Nov 5).
-- **SignPath signing moved to 1.0** (Nov 7); 0.7 and 0.8 ship unsigned.
+- **Linux on Ubuntu** (Nov 5), **in 0.9, on Wayland and X11** (owner, Dec 9); **a game controller and more
+  Languages in 0.9** (owner, Dec 9); **the owner trains the Bulgarian Voice** (E6, Nov 5).
+- **SignPath signing moved to 1.0** (Nov 7); 0.7, 0.8 and 0.9 ship unsigned.
 
 ## Open questions
 
