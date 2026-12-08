@@ -225,8 +225,8 @@ the same.
 - **Released:** the last release is Lexia 0.7.0 (Nov 19; tags `v0.5.0` to `v0.7.0`; files in `release\<v>\`,
   git-ignored). Done in 0.7: A6, B9–B14, G3, L0–L3, L5, L6, R48–R50.
 - **Now:** Lexia 0.8 (`vcpkg.json` says 0.8.0) on the version branch `release/0.8`. Open: L4 (new pixel-font Fixtures
-  from the owner's screenshots). CI cannot fetch ONNX Runtime while `github.com/microsoft/onnxruntime` answers 404
-  (since about Nov 17). Owner decisions: the old Cori, the default, is the only shipped Voice and is
+  from the owner's screenshots). CI fetches ONNX Runtime again (Dec 9); R51 patches espeak-ng's compat headers for
+  MSVC 14.52 (`cmake/patch_espeak.cmake`). Owner decisions: the old Cori, the default, is the only shipped Voice and is
   final (B14, Nov 19: Norman stopped shipping; an update keeps him as one of the user's own Voices); the Download sheet's list grows by one row per Voice (`docs/notes/voice-download-list.md`).
 - **Open, the owner's:** the by-hand checks in the plan (also L7, the game-font recogniser), D7 (the tutorial video),
   A5. Open code-review findings: R24, R25, R33 (low). No GitHub issue is open.

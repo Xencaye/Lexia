@@ -63,6 +63,17 @@ if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.2)
         list(APPEND LIBPIPER_ENV_ARGS ${step}_ENVIRONMENT_MODIFICATION LEXIA_SIGN_PFX_PASSWORD=unset:)
     endforeach()
 endif()
+# The patch step (cmake/patch_libpiper.cmake, which also makes espeak-ng's compat headers build
+# with MSVC 19.52 through cmake/patch_espeak.cmake) runs once per build tree, so a tree made
+# before a script changed would keep the old result. The scripts' hashes go on the PATCH_COMMAND
+# line: a changed command makes the generator re-run the step (the patches are idempotent). The
+# scripts are also configure dependencies, so an edit re-runs the configure that rewrites the hashes.
+set(LEXIA_PATCH_LIBPIPER "${CMAKE_SOURCE_DIR}/cmake/patch_libpiper.cmake")
+set(LEXIA_PATCH_ESPEAK "${CMAKE_SOURCE_DIR}/cmake/patch_espeak.cmake")
+file(SHA256 "${LEXIA_PATCH_LIBPIPER}" LEXIA_PATCH_LIBPIPER_SHA256)
+file(SHA256 "${LEXIA_PATCH_ESPEAK}" LEXIA_PATCH_ESPEAK_SHA256)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${LEXIA_PATCH_LIBPIPER}" "${LEXIA_PATCH_ESPEAK}")
 ExternalProject_Add(libpiper_external
     GIT_REPOSITORY https://github.com/OHF-Voice/piper1-gpl.git
     GIT_TAG 639388b6317fc4731e91d53da42aea68fd4166ff  # v1.8.0; re-pin deliberately on update
@@ -71,7 +82,10 @@ ExternalProject_Add(libpiper_external
     SOURCE_SUBDIR libpiper
     BINARY_DIR "${CMAKE_BINARY_DIR}/lp"
     INSTALL_DIR "${LIBPIPER_INSTALL}"
-    PATCH_COMMAND ${CMAKE_COMMAND} "-DSRC=${CMAKE_BINARY_DIR}/lp_src" -P "${CMAKE_SOURCE_DIR}/cmake/patch_libpiper.cmake"
+    PATCH_COMMAND ${CMAKE_COMMAND} "-DSRC=${CMAKE_BINARY_DIR}/lp_src"
+        "-DLEXIA_PATCH_LIBPIPER_SHA256=${LEXIA_PATCH_LIBPIPER_SHA256}"
+        "-DLEXIA_PATCH_ESPEAK_SHA256=${LEXIA_PATCH_ESPEAK_SHA256}"
+        -P "${LEXIA_PATCH_LIBPIPER}"
     CMAKE_ARGS
         "-DONNXRUNTIME_DIR=${ORT_DIR}"
         "-DCMAKE_INSTALL_PREFIX=${LIBPIPER_INSTALL}"
