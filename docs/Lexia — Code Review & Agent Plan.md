@@ -6,7 +6,7 @@ records are in git history and in the PRs)
 Every term below is defined in `GLOSSARY.md`, and every decision with a trade-off is in `docs/adr/`.
 On-screen wording follows the glossary.
 
-## Status (Nov 19, 2026)
+## Status (Dec 9, 2026)
 
 - **Released:** Lexia 0.5.0 (Nov 5, tag `v0.5.0`) and **Lexia 0.6.0** (Nov 8, tag `v0.6.0`:
   `Lexia-0.6.0-setup.exe` and `Lexia-0.6.0-portable.zip`, kept in `release\0.6.0\`). **Lexia 0.6.1** (Nov 8, tag `v0.6.1`,
@@ -38,8 +38,9 @@ On-screen wording follows the glossary.
   on the version branch `release/0.8` (one version branch per version, merged into `main` at its release; CLAUDE.md,
   "How work runs"). Open from 0.7: L4 (new pixel-font Fixtures).
 - **Open, the owner's:** the by-hand checks (below), D7 (the tutorial video), A5 (games, browser, video).
-- **Later:** G4, a Read-along bar that is easier to see (waits for the owner's mockups), E1, E2, E6 and the
-  Language UI (Lexia 0.8); J, Linux on Ubuntu, and H5, signing (Lexia 1.0).
+- **Later:** G4, a Read-along bar that is easier to see (waits for the owner's mockups), E1, E2, E6, the
+  Language UI and E7, language packs (Lexia 0.8); B15, a Windows voice or NVDA, and N, new ways to read (Pointer
+  reading, Saved areas, Cinematic mode) (Lexia 0.9; owner, Dec 9); J, Linux on Ubuntu, and H5, signing (Lexia 1.0).
 - No GitHub issue is open.
 - **History reset (Nov 5):** `Xencaye/Lexia` restarted from one commit. PR and issue numbers from before the reset
   (the old #1–#42) and the tag `v0.5.0` are in the private repo `Xencaye/Lexia-archive`. PR numbers from #1 up in this
@@ -182,6 +183,139 @@ word takes up, drawn by the Overlay and by the Read-along layer (`overlay_highli
   same look in both. A new colour pair goes in `src/native_ui/palette.cpp` and `palette_test` (3:1). The Overlay
   never takes focus (ADR-0001). *Done when:* the clear run passes, and the owner's check (added with G4.1 to "The
   owner's open checks") passes.
+
+### E7 Language packs (Lexia 0.8; after the Language UI, E1 and E2)
+
+Owner, Dec 9: the user downloads a Language when they want it, from the Lexia repo. Now Bulgarian is in the Language
+table (`kLanguages`, `src/language.cpp`) with `offered = false`, and the models load only from `models\` beside the
+exe (`ResolveModelsDir`, `src/ocr.cpp`). The Voice download (`src/tts/download_list.*`, `voice_download.h`,
+`DownloadSheet`) is the pattern to use again. A pack holds the recogniser model and the dictionary of one Language;
+the Voice of a Language stays on the Voice download list.
+
+- [ ] **E7.0 Where the packs live (agent, then owner).** The files of each pack are assets of a GitHub release of
+  `Xencaye/Lexia` (for example the tag `lang-bg-1`). Lexia then distributes the models, so their licence notices go
+  into `licenses/components/` and `docs/third-party.md`. The owner agrees before the first pack is published.
+- [ ] **E7.1 The pack list (agent).** A list compiled into Lexia, as `DownloadList()`: for each pack the Language
+  code and, for each file, the https URL (pinned to the release), the size and the SHA-256 (BCrypt of Windows, no new
+  dependency).
+- [ ] **E7.2 Download and remove (agent).** The files go to `%LOCALAPPDATA%\Lexia\languages\<code>\` through a
+  `.part` file and a rename after the size and hash check. `ResolveModelsDir` looks in the exe `models\` first, then
+  there. A Language is offered when its files are present (shipped or downloaded). Remove deletes only the folder of
+  that pack, and only on the user's request.
+- [ ] **E7.3 The Languages sheet (agent).** Beside the Language UI: each Language with Download or Remove and its
+  progress, with the parts of the Voice `DownloadSheet`. Words in `strings/`.
+- **Security.** Network only on the user's request (ADR-0005). The URLs are compiled in, https only and pinned to a
+  release. Each file is checked by size and SHA-256 before the rename. The file names are plain (`IsSafeRelativePath`)
+  and nothing is unzipped. An update never deletes a pack ("Updates keep the user's data"); the installer's
+  `[InstallDelete]` never names the folder.
+- *Done when:* a pack downloads, the Language is then offered and reads its Fixtures, Remove takes it away, `ctest`
+  passes, and the owner's check is in "The owner's open checks".
+
+### B15 Other speech engines: a Windows voice or NVDA (Lexia 0.9)
+
+Owner, Dec 9: a switch lets the user read with the voice of Windows (as Narrator does) or with the voice of NVDA, not
+with Lexia's Voice. Three engines: Lexia's Voice (the default), a Windows voice (all controls) and NVDA (text only,
+fewer controls). Now `Speaker::Impl` (`src/speech.cpp`) calls `PiperVoice` directly, with no engine seam. The seam
+to use is the `BlockSynthesizer` callback of `ReadingQueue` (`src/tts/reading_queue.h`): it gives `SpeechChunk`s
+(samples and `PhonemeTiming`s) to `WaveOutSink`. The Read-along bar and the Announcements that pause a Reading at a
+word need word timings from the engine.
+
+- [ ] **B15.0 ADR-0010 (agent, then owner).** It amends ADR-0004 (Piper replaces SAPI): Lexia's Voice stays the
+  default; a Windows voice and NVDA are choices. It says what each engine keeps and loses.
+- [ ] **B15.1 The engine seam (agent).** A `SpeechEngine` interface in `src/tts/`; `PiperEngine` holds today's code
+  with no change in behaviour. *Done when:* the `reading_queue` and `read_along_voice` tests pass unchanged.
+- [ ] **B15.2 Windows voices (agent).** The OneCore voices (the voices that Narrator uses) through WinRT
+  `Windows.Media.SpeechSynthesis.SpeechSynthesizer`: the samples from its stream and the word boundaries from its
+  metadata, made into `SpeechChunk` word timings, so Pause, Skip, Stop, the Read-along bar and the Announcements
+  keep working. Speed, Pitch and Volume go to the synthesizer's options. The default is the Windows default voice.
+  First check the API in Microsoft's docs (C++/WinRT from the Windows SDK, the word-boundary metadata, the lowest
+  Windows 10 version). Limit: Windows has no documented API for the voice that Narrator uses, so Lexia lists the
+  installed voices and the user picks one.
+- [ ] **B15.3 NVDA (agent).** The NVDA controller client (`nvdaController_speakText`, `nvdaController_cancelSpeech`,
+  `nvdaController_testIfRunning`): Lexia sends each Block as text. With NVDA there is no Pause (the Control bar's
+  Pause is not available), Skip and Stop cancel the speech, there is no Read-along bar, and the Announcements go to
+  NVDA too. If NVDA does not run, Lexia's Voice reads and an Announcement says so. First check that the client's
+  licence is GPL-3 compatible; add it to `licenses/components/` and `docs/third-party.md`.
+- [ ] **B15.4 The control (agent).** settings.json `speech.engine` = `lexia`, `windows` or `nvda` (default `lexia`,
+  so an old file reads as today) and `speech.windowsVoice`. A "Speech engine" choice on the Voices page; with NVDA
+  the Voice controls are hidden and a note says that NVDA uses its own voice settings. Words in `strings/`. The Voices
+  page has no free row (`pages/layout.h`), so the owner checks the new layout.
+- **Security.** No network: the OneCore voices are on the PC, and an online voice is not offered (ADR-0005). The NVDA
+  DLL loads from the exe folder by its full path (`LoadLibraryExW`, no search path). The WinRT apartment and the
+  object lifetimes stay on the speech thread. Recognised text never goes to the log.
+- *Done when:* each engine reads a Pick, the controls work as the entry says, the clear run passes, and the owner's
+  check is in "The owner's open checks" (with NVDA running and not running).
+
+### N — New ways to read (Lexia 0.9)
+
+Owner, Dec 9: three new ways to read: the pointer reads with no click, saved places on the screen each have a key,
+and a Cinematic mode reads all new text while a cut scene plays. Today each Reading starts with the Read key, the
+Overlay and a Pick. N0 comes first: N1.2, N2 and N3 need it.
+
+**Security (all of N).** No network. No low-level input hooks; keys only through `RegisterHotKey` (ADR-0001). No
+window of Lexia takes focus (ADR-0001). Recognised text never goes to the log. The settings.json values (names,
+rectangles, keys) are checked: a limit on the name length, the rectangle clamped to the monitor, an unknown key
+ignored.
+
+- [ ] **N0 Shared parts (agent).** A capture of one rectangle with no dimmed copy (a `Shot::Capture` variant in
+  `src/capture.cpp`); fix R24 and R25 there. Lexia's own windows (the Read-along layer, the Control bar) stay out
+  of each capture (`SetWindowDisplayAffinity` with `WDA_EXCLUDEFROMCAPTURE`; check its lowest Windows version). A
+  second `JobQueue` for the reading with no Overlay, so that the `CancelPending()` of `RunOverlay` does not cancel it.
+  *Done when:* the clear run passes and the tests cover the new capture and the queue.
+
+#### N1 Pointer reading (in the Overlay, and Live)
+
+The glossary's **Hover** is the Block that a Click would read now, so this needs its own name: **Pointer reading**.
+
+- [ ] **N1.1 In the Overlay (agent).** When the pointer stays on the same Block for a short time (0.6 s, a constant),
+  Lexia reads it as a Click does (`UpdateHover`, `FindBlockAt`, `FinishPick` in `src/overlay.cpp`). A new Block stops
+  the Reading that the pointer started before. It is cheap: the Analysis already has all the Blocks.
+- [ ] **N1.2 Live (agent).** With no Overlay: a timer reads `GetCursorPos`. When the pointer stays still, Lexia
+  captures an area round it (N0), recognises it on the second queue, finds the Block at the pointer and reads it if
+  the text is new. A Session of the Read key pauses it.
+- [ ] **N1.3 The control (agent).** settings.json `pointerReading` = `off`, `overlay` or `live` (default `off`). The
+  card of Live says that it uses much more of the computer than the Overlay mode.
+- *Done when:* both modes read the Block under the pointer, the clear run passes, and the owner's check (a browser
+  and Undertale; the CPU use of Live) is in "The owner's open checks".
+
+#### N2 Saved areas
+
+The glossary's avoid list has "read area", so the new term is **Saved area** (a glossary entry with N2.1).
+Example: a key reads "Tickets 0, Cash 500" in a resource-management game.
+
+- [ ] **N2.1 Save an area (agent).** In the Overlay, Shift and a Drag save the rectangle (and read it). It gets a
+  name ("Area 1") and no key; an Announcement says that it is saved. The Settings window does not open: it takes
+  focus, and a full-screen game minimises.
+- [ ] **N2.2 The key (agent).** Each Saved area can have a key (`RegisterHotKey`, ids from 100). The key captures that
+  rectangle only (N0), with no Overlay, recognises it as a Drag does (`isDrag = true`) and reads it. A new press
+  replaces the last Reading of that area. The keys are held only while Lexia is On; the clash check of
+  `src/key_edit.cpp` covers them.
+- [ ] **N2.3 settings.json (agent).** `savedAreas`: for each area the name, the monitor's device name, the rectangle
+  as fractions of the monitor (so that it stays right after a change of resolution) and the key. An old file has no
+  areas.
+- [ ] **N2.4 The Saved areas sheet (owner's mockup, then agent).** From the Settings page: rename, set or clear the
+  key, delete. The keys list has room for about 4 more rows only (`pages/layout.h`), so it is a sheet.
+- *Done when:* an area saved in the Overlay reads with its key in a game with no Overlay, the clear run passes, and
+  the owner's check is in "The owner's open checks".
+
+#### N3 Cinematic mode (the whole monitor)
+
+Owner, Dec 9: during a cut scene there is no time to press the Read key, wait and click. Cinematic mode watches the
+whole monitor only.
+
+- [ ] **N3.1 The Cinematic key (agent).** A key action (no key by default) turns the mode on and off; an
+  Announcement says which. Off, the Read key and the Off switch end it.
+- [ ] **N3.2 Change detection (agent).** Every 250 ms a capture of the active monitor (N0), made small and grey.
+  Lexia recognises the screen only after it changed and then stayed still for 2 frames. One recognition at a time;
+  frames are skipped while it runs. The comparison is pure code in a new `cinematic.*` (no Win32, unit-tested), as
+  `layout.*` is.
+- [ ] **N3.3 Only new text (agent).** Lexia compares the Blocks with the text that it read in the last seconds
+  (normalised) and reads only the new text, in Reading order. If the queue gets long, older text that is not spoken
+  yet is dropped.
+- Risk for the owner's check: the recognition of the whole monitor uses many cores, so a game can stutter. The mode
+  may need fewer detector threads.
+- *Done when:* the mode reads the new subtitles of a cut scene once each, the clear run passes, and the owner's check
+  (Undertale) is in "The owner's open checks".
 
 ### B12 The download list (Lexia 0.7)
 
@@ -525,8 +659,11 @@ can be scored with `lexia_cli` first if L does not reach its goal.
    the fine-tuned English recogniser ships (L0-L3, L5, L6 done; L4, the pixel-font Fixtures, and the owner's L7 open);
    B12 done (the download list: Kristin, John and LJ Speech; the owner extends it later; the owner's check open);
    G3 done (the Overlay and the read-along bar in the accent colour; the owner's check open).
-7. **M7 Lexia 0.8: Languages** — E1, E2, E6, the Language UI; G4 (a Read-along bar that is easier to see).
-8. **M8 Lexia 1.0: Linux and signing** — J; H5 if SignPath accepts Lexia.
+7. **M7 Lexia 0.8: Languages** — E1, E2, E6, the Language UI, E7 (language packs); G4 (a Read-along bar that is
+   easier to see).
+8. **M8 Lexia 0.9: More ways to read** — B15 (a Windows voice or NVDA); N0–N3 (Pointer reading, Saved areas,
+   Cinematic mode).
+9. **M9 Lexia 1.0: Linux and signing** — J; H5 if SignPath accepts Lexia.
 
 ## Decisions
 
@@ -561,6 +698,8 @@ can be scored with `lexia_cli` first if L does not reach its goal.
 - [ ] Target hardware for friends' PCs: any very old CPUs? Affects the ONNX Runtime build, the OCR speed budget and
   the Voice quality.
 - [ ] **L (pixel fonts):** which other pixel-font games go into the Fixtures (L4)?
+- [ ] **N1, N3:** the delay of Pointer reading (0.6 s) and the frame time of Cinematic mode (250 ms) are constants
+  first. Do they become settings later?
 
 ## Sources
 
