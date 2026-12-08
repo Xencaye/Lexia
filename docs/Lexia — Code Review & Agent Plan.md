@@ -42,7 +42,9 @@ On-screen wording follows the glossary.
   Language UI, E7, language packs, B15, a Windows voice or NVDA, and N, new ways to read (Pointer reading, Saved
   areas, Cinematic mode) (Lexia 0.8; E7, B15 and N: owner, Dec 9); J, Linux on Ubuntu (Wayland and X11), X, a game
   controller, and E8, more Languages (Lexia 0.9; owner, Dec 9); H5, signing (Lexia 1.0).
-- No GitHub issue is open.
+- **GitHub issues (Dec 9):** the specs of 0.8: #26 (the parent, "Lexia 0.8") and its sub-issues #27 N0, #28 the
+  Language UI, #29 B15, #30 N2, #31 N3, #32 N1, #33 E7, #34 G4 (label `ready-for-agent`; N0 blocks N1, N2 and N3,
+  the Language UI blocks E7, G4 waits for the owner's mockups). The file-level steps stay in this plan.
 - **History reset (Nov 5):** `Xencaye/Lexia` restarted from one commit. PR and issue numbers from before the reset
   (the old #1–#42) and the tag `v0.5.0` are in the private repo `Xencaye/Lexia-archive`. PR numbers from #1 up in this
   plan are in the new repo.
@@ -259,9 +261,11 @@ rectangles, keys) are checked: a limit on the name length, the rectangle clamped
 ignored.
 
 - [ ] **N0 Shared parts (agent).** A capture of one rectangle with no dimmed copy (a `Shot::Capture` variant in
-  `src/capture.cpp`); fix R24 and R25 there. Lexia's own windows (the Read-along layer, the Control bar) stay out
-  of each capture (`SetWindowDisplayAffinity` with `WDA_EXCLUDEFROMCAPTURE`; check its lowest Windows version). A
-  second `JobQueue` for the reading with no Overlay, so that the `CancelPending()` of `RunOverlay` does not cancel it.
+  `src/capture.cpp`); fix R24 and R25 there. The Read-along layer stays out of each capture
+  (`SetWindowDisplayAffinity` with `WDA_EXCLUDEFROMCAPTURE`) only while Live Pointer reading or Cinematic mode is on,
+  so that a screen recorder sees Lexia otherwise (D7). The flag needs Windows 10 2004, so Setup's `MinVersion`
+  becomes `10.0.19041` (owner, Dec 9). A second `JobQueue` for the reading with no Overlay, so that the
+  `CancelPending()` of `RunOverlay` does not cancel it, and one app function that reads an area with it.
   *Done when:* the clear run passes and the tests cover the new capture and the queue.
 
 #### N1 Pointer reading (in the Overlay, and Live)
@@ -744,7 +748,9 @@ can be scored with `lexia_cli` first if L does not reach its goal.
 - **English only for now** (ADR-0007, Oct 28): no Language UI until 0.8; Bulgarian stays in the code.
 - **Run as admin** is a setting with a UAC relaunch (ADR-0008).
 - **Native Settings window** in Direct2D with UI Automation (ADR-0009, Nov 7; supersedes ADR-0006, WebView2).
-- **Inno Setup installer.**
+- **Inno Setup installer.** From 0.8 Lexia needs Windows 10 version 2004 (build 19041) or later (owner, Dec 9; N0).
+- **New controls of 0.8** (owner, Dec 9): the builders place them with the existing widgets, and the owner checks the
+  shots of `lexia_settingsshot` / `lexia_barshot` in the PR. Only G4 waits for the owner's mockups.
 - **Updates keep the user's data** (owner, Nov 10): an update never deletes or resets settings, the user's Voices,
   Presets or the chosen Voice unless there is no other way; a Voice that a new version no longer ships stays usable
   as one of the user's own Voices (B9).
