@@ -39,8 +39,8 @@ On-screen wording follows the glossary.
   "How work runs"). Open from 0.7: L4 (new pixel-font Fixtures).
 - **Open, the owner's:** the by-hand checks (below), D7 (the tutorial video), A5 (games, browser, video).
 - **Later:** G4, a Read-along bar that is easier to see (waits for the owner's mockups), E1, E2, E6, the
-  Language UI and E7, language packs (Lexia 0.8); B15, a Windows voice or NVDA, and N, new ways to read (Pointer
-  reading, Saved areas, Cinematic mode) (Lexia 0.9; owner, Dec 9); J, Linux on Ubuntu, and H5, signing (Lexia 1.0).
+  Language UI, E7, language packs, B15, a Windows voice or NVDA, and N, new ways to read (Pointer reading, Saved
+  areas, Cinematic mode) (Lexia 0.8; E7, B15 and N: owner, Dec 9); J, Linux on Ubuntu, and H5, signing (Lexia 1.0).
 - No GitHub issue is open.
 - **History reset (Nov 5):** `Xencaye/Lexia` restarted from one commit. PR and issue numbers from before the reset
   (the old #1–#42) and the tag `v0.5.0` are in the private repo `Xencaye/Lexia-archive`. PR numbers from #1 up in this
@@ -211,7 +211,7 @@ the Voice of a Language stays on the Voice download list.
 - *Done when:* a pack downloads, the Language is then offered and reads its Fixtures, Remove takes it away, `ctest`
   passes, and the owner's check is in "The owner's open checks".
 
-### B15 Other speech engines: a Windows voice or NVDA (Lexia 0.9)
+### B15 Other speech engines: a Windows voice or NVDA (Lexia 0.8)
 
 Owner, Dec 9: a switch lets the user read with the voice of Windows (as Narrator does) or with the voice of NVDA, not
 with Lexia's Voice. Three engines: Lexia's Voice (the default), a Windows voice (all controls) and NVDA (text only,
@@ -246,7 +246,7 @@ word need word timings from the engine.
 - *Done when:* each engine reads a Pick, the controls work as the entry says, the clear run passes, and the owner's
   check is in "The owner's open checks" (with NVDA running and not running).
 
-### N — New ways to read (Lexia 0.9)
+### N — New ways to read (Lexia 0.8)
 
 Owner, Dec 9: three new ways to read: the pointer reads with no click, saved places on the screen each have a key,
 and a Cinematic mode reads all new text while a cut scene plays. Today each Reading starts with the Read key, the
@@ -659,11 +659,10 @@ can be scored with `lexia_cli` first if L does not reach its goal.
    the fine-tuned English recogniser ships (L0-L3, L5, L6 done; L4, the pixel-font Fixtures, and the owner's L7 open);
    B12 done (the download list: Kristin, John and LJ Speech; the owner extends it later; the owner's check open);
    G3 done (the Overlay and the read-along bar in the accent colour; the owner's check open).
-7. **M7 Lexia 0.8: Languages** — E1, E2, E6, the Language UI, E7 (language packs); G4 (a Read-along bar that is
-   easier to see).
-8. **M8 Lexia 0.9: More ways to read** — B15 (a Windows voice or NVDA); N0–N3 (Pointer reading, Saved areas,
+7. **M7 Lexia 0.8: Languages and more ways to read** — E1, E2, E6, the Language UI, E7 (language packs); G4 (a
+   Read-along bar that is easier to see); B15 (a Windows voice or NVDA); N0–N3 (Pointer reading, Saved areas,
    Cinematic mode).
-9. **M9 Lexia 1.0: Linux and signing** — J; H5 if SignPath accepts Lexia.
+8. **M8 Lexia 1.0: Linux and signing** — J; H5 if SignPath accepts Lexia.
 
 ## Decisions
 

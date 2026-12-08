@@ -231,8 +231,8 @@ the same.
 - **Open, the owner's:** the by-hand checks in the plan (also L7, the game-font recogniser), D7 (the tutorial video),
   A5. Open code-review findings: R24, R25, R33 (low). No GitHub issue is open.
 - **Later:** G4 (a Read-along bar that is easier to see; waits for the owner's mockups), E1, E2, E6 (a Bulgarian
-  Voice from the owner's own voice), the Language UI and E7 (language packs from the Lexia repo) in Lexia 0.8; B15 (a
-  Windows voice or NVDA) and N0–N3 (Pointer reading, Saved areas, Cinematic mode) in Lexia 0.9 (owner, Dec 9); J (Linux on
+  Voice from the owner's own voice), the Language UI, E7 (language packs from the Lexia repo), B15 (a Windows voice or
+  NVDA) and N0–N3 (Pointer reading, Saved areas, Cinematic mode) in Lexia 0.8 (E7, B15, N: owner, Dec 9); J (Linux on
   Ubuntu) and H5 (free signing through SignPath Foundation) in Lexia 1.0. 0.7 and 0.8 ship unsigned.
 - **History reset (2026-11-05):** a PR or issue number from before the reset (#1–#42, and the tag `v0.5.0`) points to
   the private repo `Xencaye/Lexia-archive`.
