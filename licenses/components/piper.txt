@@ -5,7 +5,7 @@ Copyright: The Home Assistant Authors / Open Home Foundation; Piper was started 
 Source: https://github.com/OHF-Voice/piper1-gpl
 Used for: neural text to speech, in process (piper.dll). Lexia builds libpiper from the source at
 that commit; one line is changed to work with ONNX Runtime 1.20 (cmake/patch_libpiper.cmake in
-Lexia's source).
+Lexia's source), and a patch step is added for espeak-ng (cmake/patch_espeak.cmake).
 @covers piper.dll
 
 piper.dll contains these, which the licence of Piper does not cover:
