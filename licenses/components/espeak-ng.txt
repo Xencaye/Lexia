@@ -4,7 +4,9 @@ Licence: GPL-3.0-or-later (the file LICENSE). Some files are under other licence
 Copyright: Jonathan Duddington (2005-2013), Reece H. Dunn (2013-2017) and the eSpeak NG authors
 Source: https://github.com/espeak-ng/espeak-ng (ucd-tools: https://github.com/espeak-ng/ucd-tools)
 Used for: turning text into phonemes for Piper. It is linked into piper.dll, and its data folder
-espeak-ng-data\ is next to lexia.exe. Built unchanged from the commit pinned by Piper.
+espeak-ng-data\ is next to lexia.exe. Built from the commit pinned by Piper; three compat headers
+in src/include/compat/ get one __has_include_next line so they build with MSVC 19.52
+(cmake/patch_espeak.cmake in Lexia's source).
 
 espeak-ng's own notes on files under other licences:
 
