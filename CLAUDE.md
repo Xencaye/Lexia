@@ -3,7 +3,7 @@
 Windows accessibility app for people with dyslexia: press a hotkey, click or drag on a frozen screenshot of the
 monitor, and the text there is OCR'd and read aloud. Works over browsers, images, video and full-screen games.
 English only (ADR-0007): no Language control in the UI; Bulgarian is in the code but not offered. Language support is
-planned for 0.8, Linux on Ubuntu for 1.0 (stream J).
+planned for 0.8 (more Languages in 0.9), Linux on Ubuntu (Wayland and X11) for 0.9 (stream J).
 
 ## Build (Developer PowerShell for VS, $env:VCPKG_ROOT set)
 
@@ -229,9 +229,13 @@ the same.
   MSVC 14.52 (`cmake/patch_espeak.cmake`). Owner decisions: the old Cori, the default, is the only shipped Voice and is
   final (B14, Nov 19: Norman stopped shipping; an update keeps him as one of the user's own Voices); the Download sheet's list grows by one row per Voice (`docs/notes/voice-download-list.md`).
 - **Open, the owner's:** the by-hand checks in the plan (also L7, the game-font recogniser), D7 (the tutorial video),
-  A5. Open code-review findings: R24, R25, R33 (low). No GitHub issue is open.
-- **Later:** E1, E2, E6 (a Bulgarian Voice from the owner's own voice) and the Language UI in Lexia 0.8; J (Linux on
-  Ubuntu) and H5 (free signing through SignPath Foundation) in Lexia 1.0. 0.7 and 0.8 ship unsigned.
+  A5. Open code-review findings: R24, R25, R33 (low). GitHub issues: the 0.8 specs, #26 (parent) with #27–#34 (N0, Language
+  UI, B15, N2, N3, N1, E7, G4).
+- **Later:** G4 (a Read-along bar that is easier to see; waits for the owner's mockups), E1, E2, E6 (a Bulgarian
+  Voice from the owner's own voice), the Language UI, E7 (language packs from the Lexia repo), B15 (a Windows voice or
+  NVDA) and N0–N3 (Pointer reading, Saved areas, Cinematic mode) in Lexia 0.8 (E7, B15, N: owner, Dec 9); J (Linux on
+  Ubuntu, Wayland and X11), X (a game controller) and E8 (Latin-script European and other Cyrillic Languages) in
+  Lexia 0.9 (owner, Dec 9); H5 (free signing through SignPath Foundation) in Lexia 1.0. 0.7, 0.8 and 0.9 ship unsigned.
 - **History reset (2026-11-05):** a PR or issue number from before the reset (#1–#42, and the tag `v0.5.0`) points to
   the private repo `Xencaye/Lexia-archive`.
 
